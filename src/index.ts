@@ -11,6 +11,8 @@ declare global {
   }
 }
 
+await new Promise(resolve => setTimeout(resolve, 1000))
+
 const shortenUrlButtons = new WeakSet<Element>
 const body = document.body
 if (body) new MutationObserver(() => self.next && next.router.pathname == '/project/[id]' && document.querySelectorAll('div.e7reuff0 ul').forEach(ul => {
