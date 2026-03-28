@@ -1,21 +1,4 @@
-declare global {
-  var __NEXT_DATA__: {
-    props: {
-      initialProps: {
-        csrfToken: string
-      }
-      pageProps: {
-        initialState: {
-          common: {
-            user: {
-              xToken: string
-            } | null
-          }
-        }
-      }
-    }
-  }
-}
+const __NEXT_DATA__ = JSON.parse(document.getElementById('__NEXT_DATA__')?.textContent || '{}')
 
 /**
  * 원하는 graphql 요청을 보냅니다.
@@ -23,14 +6,14 @@ declare global {
  * @param variables 요청할 때 매개변수를 작성합니다.
  */
 async function request(query: string, variables: any): Promise<{ data: any }> {
-  const { csrfToken } = __NEXT_DATA__.props.initialProps
-  const { user } = __NEXT_DATA__.props.pageProps.initialState.common
+  const csrfToken = __NEXT_DATA__?.props?.initialProps?.csrfToken
+  const xToken = __NEXT_DATA__?.props?.pageProps?.initialState?.common?.user?.xToken
 
   const headers = new Headers({
     'Content-Type': 'application/json',
-    'Csrf-Token': csrfToken,
   })
-  if (user) headers.set('X-Token', user.xToken)
+  if (csrfToken != null) headers.set('Csrf-Token', csrfToken)
+  if (xToken != null) headers.set('X-Token', xToken)
 
   const res = await fetch('https://playentry.org/graphql', {
     method: 'POST',
